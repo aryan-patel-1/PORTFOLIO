@@ -16,11 +16,11 @@ export default function Contact() {
         "kzREbFnM1LskgZ7hy"
       )
       .then(
-        (result) => {
+        () => {
           alert("Message envoyé !");
           e.target.reset();
         },
-        (error) => {
+        () => {
           alert("Erreur, veuillez réessayer.");
         }
       );
