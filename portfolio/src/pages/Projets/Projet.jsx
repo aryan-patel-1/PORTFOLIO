@@ -22,9 +22,9 @@ const professionalProjects = [
 ];
 
 const academicProjects = [
-  ['Abricot', 'Kanban et gestion de tâches', 'Next.js · API REST'],
+  ['Abricot', 'Kanban et gestion de tâches', 'Next.js · API REST', null, 'https://github.com/aryan-patel-1/frontend-abricot-p7'],
   ['Kasa', 'Plateforme de location', 'React · API', 'https://kasa-six-theta.vercel.app/', 'https://github.com/aryan-patel-1/KASA'],
-  ['Argent Bank', 'Application bancaire', 'Redux Toolkit'],
+  ['Argent Bank', 'Application bancaire', 'Redux Toolkit', 'https://argent-bank-frontend-ku1p.vercel.app/', 'https://github.com/aryan-patel-1/ArgentBank-Frontend'],
   ['Nina Carducci', 'Référencement et accessibilité', 'Lighthouse · Schema.org', 'https://aryan-patel-1.github.io/nina-carducci-p8/', 'https://github.com/aryan-patel-1/nina-carducci-p8'],
   ['Booki', 'Réservation d’hébergements', 'HTML · CSS', 'https://aryan-patel-1.github.io/BOOKI-P3/', 'https://github.com/aryan-patel-1/BOOKI-P3'],
   ['Ohmyfood', 'Menus de restaurants', 'HTML · Sass', 'https://aryan-patel-1.github.io/OHMYFOOD/', 'https://github.com/aryan-patel-1/OHMYFOOD'],
@@ -62,12 +62,16 @@ export default function Projet({ standalone = false }) {
         <ul className="detail-list">
           {academicProjects.map(([name, description, tools, site, github]) => (
             <li key={name}>
-              <strong>{site ? <a href={site}>{name}</a> : name}</strong>
-              <span>{description}</span>
-              <span>
-                {tools}
-                {github && <> · <a href={github} aria-label={`Code source de ${name} sur GitHub`}>Code source</a></>}
-              </span>
+              <strong>{name}</strong>
+              <span>{description}<small>{tools}</small></span>
+              <div className="academic-actions">
+                {site && (
+                  <a className="demo-link" href={site} target="_blank" rel="noopener noreferrer" aria-label={`Voir le projet ${name} (nouvel onglet)`}>
+                    Voir le projet <FiArrowUpRight aria-hidden="true" />
+                  </a>
+                )}
+                {github && <a href={github} aria-label={`Code source de ${name} sur GitHub`}>Code source</a>}
+              </div>
             </li>
           ))}
         </ul>
